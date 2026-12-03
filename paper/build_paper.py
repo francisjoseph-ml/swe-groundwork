@@ -64,7 +64,7 @@ tbody tr:last-child { border-bottom: 1.2pt solid #000; }
 th { font-weight: bold; text-align: left; padding: 2.5pt 7pt; }
 td { padding: 2pt 7pt; vertical-align: top; text-align: left; }
 table.appendix { font-size: 7.6pt; }
-table.appendix td, table.appendix th { padding: 1.5pt 5pt; }
+table.appendix td, table.appendix th { padding: 1.2pt 5pt; }
 figure { margin: 9pt 0 10pt; break-inside: avoid; text-align: center; }
 figure img { max-width: 100%%; }
 figcaption { margin-top: 3pt; }
@@ -92,7 +92,7 @@ def build(data_dir: Path, browser: str | None):
     body, refs_and_appx = md.split('## References')
     refs, appx = refs_and_appx.split('## Appendix A', 1)
     table, n = appendix_table(data_dir)
-    assert n == 63, n
+    assert n == 64, n
     body = body.replace('## Abstract', '## Abstract {: .abstract }')
     html = markdown.markdown(body, extensions=['tables', 'attr_list', 'smarty'])
     html = re.sub(r'(<h2 class="abstract">Abstract</h2>)(.*?)(?=<h2)', lambda m: m.group(1) + '<div class="abstract">' + m.group(2) +

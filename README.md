@@ -10,7 +10,7 @@ Code and paper for **SWE-Groundwork: 14,182 coding-agent runs, with the tasks an
 
 1. In failed runs of the plain agent, the patch touches at least one main file of the real fix in 73.9% (Gemma 4 31B) and 76.4% (Gemma 4 E4B) of cases: the agent finds the place and writes the wrong fix.
 2. Most failed runs end with the agent's own submission while budget is left: 61.8% for 31B, 98.1% for E4B.
-3. 18 LoRA adapters (mostly SFT, DPO and KTO) and 32 changes to the agent were each judged against a bar set before the run. None was shown better than the unchanged public notebook.
+3. 19 LoRA adapters (mostly SFT, DPO and KTO) and 32 changes to the agent were each judged against a bar set before the run. None was shown better than the unchanged public notebook.
 4. Identical files scored 0.15 to 0.22 on the public board and 0.10 to 0.17 on the private board, so single scores could not show small gains.
 
 ## What is here
@@ -40,7 +40,7 @@ Board scores and results measured in Kaggle's harness are not in the rows; they 
 This was my first Kaggle competition. I entered to win money and to find out what it is like to build coding agents under real time pressure. I didn't win.
 I enjoyed it anyway, and I learned a lot.
 
-What I do have is a long list of things that did not work. Each failure here closes off one path: 18 adapters (mostly SFT, DPO and KTO), prompt changes and
+What I do have is a long list of things that did not work. Each failure here closes off one path: 19 adapters (mostly SFT, DPO and KTO), prompt changes and
 agent changes, every one measured and none shown better than the plain agent. If you are working on coding agents, these are paths you don't have to pay for again.
 I hope it saves someone a month of compute. I want to keep working on coding agents and making them better, and this is the ground I'm starting from.
 
