@@ -10,7 +10,7 @@ Code and paper for **SWE-Groundwork: 14,182 coding-agent runs, with the tasks an
 
 1. In failed runs of the plain agent, the patch touches at least one main file of the real fix in 73.9% (Gemma 4 31B) and 76.4% (Gemma 4 E4B) of cases: the agent finds the place and writes the wrong fix.
 2. Most failed runs end with the agent's own submission while budget is left: 61.8% for 31B, 98.1% for E4B.
-3. 18 LoRA adapters (SFT, DPO, KTO) and 32 changes to the agent were each judged against a bar set before the run. None was shown better than the unchanged public notebook.
+3. 18 LoRA adapters (mostly SFT, DPO and KTO) and 32 changes to the agent were each judged against a bar set before the run. None was shown better than the unchanged public notebook.
 4. Identical files scored 0.15 to 0.22 on the public board and 0.10 to 0.17 on the private board, so single scores could not show small gains.
 
 ## What is here
@@ -26,8 +26,8 @@ Code and paper for **SWE-Groundwork: 14,182 coding-agent runs, with the tasks an
 ## Reproduce the paper's numbers
 
 ```bash
-pip install pyarrow markdown
-huggingface-cli download francisjoseph-ml/swe-groundwork --repo-type dataset --local-dir data
+pip install huggingface_hub pyarrow markdown
+hf download francisjoseph-ml/swe-groundwork --repo-type dataset --local-dir data
 python paper/paper_numbers.py data --json numbers.json
 python paper/make_figures.py numbers.json paper/figures
 python paper/build_paper.py data          # needs a Chromium-based browser for the PDF
