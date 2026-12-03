@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper and the dataset."
+title: "SWE-Groundwork: 14,182 Coding-Agent Runs, with the Tasks and Tools Behind Them"
+type: dataset
+authors:
+  - family-names: Joseph
+    given-names: Francis
+repository-code: "https://github.com/francisjoseph-ml/swe-groundwork"
+url: "https://huggingface.co/datasets/francisjoseph-ml/swe-groundwork"
+license: Apache-2.0
+keywords:
+  - coding agents
+  - software engineering
+  - failure analysis
+  - Gemma 4
+preferred-citation:
+  type: report
+  title: "The Right File, the Wrong Fix: An Open Record of 14,182 Coding-Agent Runs from the Gemma 4 Developer Agent Competition, and What Did Not Help"
+  authors:
+    - family-names: Joseph
+      given-names: Francis
+  year: 2026
+  url: "https://github.com/francisjoseph-ml/swe-groundwork"

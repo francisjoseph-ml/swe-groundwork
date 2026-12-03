@@ -1,0 +1,19 @@
+SWE-Groundwork: 14,182 coding-agent runs, with the tasks and tools behind them
+Copyright 2026 Francis Joseph
+
+Our scripts, labels, records, tables and texts are licensed under the Apache License 2.0 (see LICENSE). It does not cover what others
+wrote:
+
+- Code, patches, tests, issue and commit texts of the repositories the tasks come from keep their own licences: repositories.csv.
+- The agent ("fit") is a public Kaggle notebook by Wilmer E. Henao, "Gemma 4 Agent: Budget-Fit Single Agent", Apache License 2.0, run
+  unchanged. Its prompt is in the runs.
+- Task ids and descriptions from nebius/SWE-rebench, nebius/SWE-rebench-V2 and nebius/SWE-rebench-leaderboard: CC BY 4.0, Nebius. We selected
+  and validated tasks; descriptions appear inside the recorded conversations.
+- Tasks and labels from the Kaggle dataset mobassir/swe-agent-eval-validity-gemma4: code, labels and documentation Apache License 2.0; task contents under the
+  licences of their repositories.
+- Model outputs: Gemma 4 31B and E4B (Google, Apache License 2.0) and, in runs_teacher, DeepSeek V4.1 Flash 1017 (DeepSeek, MIT), served by
+  DeepInfra. They are AI-generated.
+- The request text for summaries is from google-adk (Google, Apache License 2.0).
+- The competition's harness (tool descriptions, task rules) states no licence. It is not included; hashes and a link stand in its place.
+
+A licence tag is not legal advice. If you own something here and want it changed or removed, please open an issue.

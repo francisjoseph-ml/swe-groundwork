@@ -1,0 +1,552 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>The Right File, the Wrong Fix</title><style>
+@page { size: A4; margin: 21mm 22mm 21mm 22mm;
+  @top-left { content: "THE RIGHT FILE, THE WRONG FIX"; font-family: 'Times New Roman', serif; font-size: 7.5pt; font-weight: bold;
+              letter-spacing: 0.06em; vertical-align: bottom; padding-bottom: 3mm; }
+  @top-right { content: "PREPRINT"; font-family: 'Times New Roman', serif; font-size: 7.5pt; font-style: italic;
+               vertical-align: bottom; padding-bottom: 3mm; }
+  @bottom-center { content: counter(page); font-family: 'Times New Roman', serif; font-size: 9.5pt; } }
+@page :first { @top-left { content: none; } @top-right { content: none; } }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'Times New Roman', Times, serif; font-size: 10.5pt; line-height: 1.36; color: #000;
+       background: #fff; margin: 0; text-align: justify; hyphens: auto; }
+.rule-thick { border-top: 2.6pt solid #000; margin: 2mm 0 7mm; }
+.rule-thin { border-top: 0.7pt solid #000; margin: 5mm 6mm 5mm; }
+h1.title { font-size: 22pt; line-height: 1.18; text-align: center; margin: 0 0 4mm; font-weight: bold; }
+p.subtitle { text-align: center; font-style: italic; font-size: 11.5pt; margin: 0; color: #111; }
+p.author { text-align: center; font-size: 13pt; margin: 0 0 1mm; }
+p.affil, p.venue { text-align: center; font-size: 10pt; margin: 0 0 1.2mm; color: #222; }
+p.venue { margin-bottom: 6mm; }
+h2 { font-size: 12.5pt; margin: 14pt 0 5pt; font-weight: bold; text-align: left; break-after: avoid; }
+h2.abstract { text-align: center; font-size: 12pt; margin-top: 2mm; }
+div.abstract p { font-size: 9.8pt; margin: 0 7mm 3mm; text-indent: 0; }
+p.keywords { font-size: 9pt; margin: 0 7mm 4mm; text-indent: 0; }
+p { margin: 0 0 5pt; orphans: 3; widows: 3; }
+p + p { text-indent: 1.4em; }
+p.subtitle, p.author, p.affil, p.venue { text-indent: 0; }
+p.runin { text-indent: 0; margin-top: 3pt; }
+p.tcap, figcaption { font-size: 9pt; text-indent: 0; text-align: left; line-height: 1.3; }
+p.tcap { margin: 9pt 0 3pt; break-after: avoid; }
+code { font-family: Consolas, 'Courier New', monospace; font-size: 8.8pt; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 9pt; font-size: 8.8pt; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+thead tr { border-top: 1.2pt solid #000; border-bottom: 0.6pt solid #000; }
+tbody tr:last-child { border-bottom: 1.2pt solid #000; }
+th { font-weight: bold; text-align: left; padding: 2.5pt 7pt; }
+td { padding: 2pt 7pt; vertical-align: top; text-align: left; }
+table.appendix { font-size: 7.6pt; }
+table.appendix td, table.appendix th { padding: 1.5pt 5pt; }
+figure { margin: 9pt 0 10pt; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; }
+figcaption { margin-top: 3pt; }
+ol, ul { margin: 2pt 0 6pt 1.2em; padding-left: 1em; }
+li { margin-bottom: 2pt; text-indent: 0; }
+div.refs p { font-size: 8.7pt; text-indent: -1.6em; padding-left: 1.6em; margin: 0 0 2.2pt; text-align: left; }
+div.refs p + p { text-indent: -1.6em; }
+strong { font-weight: bold; }
+</style></head><body><div class="rule-thick"></div><h1 class="title">The Right File, the Wrong Fix</h1><p class="subtitle">An open record of 14,182 coding-agent runs from the Gemma 4 Developer Agent competition, and what did not help</p><div class="rule-thin"></div><p class="author">Francis Joseph</p><p class="affil">Independent researcher</p><p class="venue">Preprint &nbsp;|&nbsp; December 2026</p><h2 class="abstract">Abstract</h2><div class="abstract">
+<p>Coding agents are usually reported by one number, the share of tasks they resolve. We release and study the runs behind such a number. SWE-Groundwork holds 14,182 complete runs of one agent harness on real Python issues, recorded during Kaggle&rsquo;s Gemma 4 Developer Agent competition: 6,146 by Gemma 4 31B and 6,620 by Gemma 4 E4B, both in 4-bit checkpoints and with the exact token ids they generated, and 1,416 by a stronger teacher model. 5,114 runs resolved their task and 9,068 did not; every failed run is kept. In the failed runs of the unchanged 31B agent, 73.9% edited at least one main file of the reference fix and 52.1% edited all of them; 61.8% ended with the agent submitting while it still had tool calls and time left, and 28.9% after it had used its whole call budget. The smaller model fails in the same place, sooner: 98.1% of its failed runs submit with budget left, after a median of 8 tool calls. These numbers replicate, for small open models under an 8-minute limit, what has been reported for frontier agents: the bug is usually found, and the fix is wrong. We then report what did not change this: 18 LoRA adapters, most trained with SFT, DPO or KTO, and 32 measured changes to the agent&rsquo;s design, prompt, tools, limits and sampling, each judged against a bar written before the run. None was shown better than the unchanged public notebook. The competition&rsquo;s own scores show why single measurements could not settle it: identical files scored 0.15 to 0.22 on the public board and 0.10 to 0.17 on the private board, and across the twelve submissions built on that notebook the public and private scores were uncorrelated (r = 0.00, n = 12). We release the runs, 1,014 validated tasks, the training sets, 63 experiments with their bars, and the checks we built after each failure.</p>
+<p class="keywords"><b>Keywords:</b> coding agents; software engineering; failure analysis; open data; negative results; fine-tuning; evaluation noise; Gemma 4</p></div><h2>1 Introduction</h2>
+<p>A resolve rate says how often an agent wins and nothing about how it loses. Two agents with the same rate can fail in different places: one never finds the code that needs to change, another finds it and writes the wrong change, a third runs out of time. Which of these dominates decides what is worth building next (better search, better editing, more budget, or training), yet most published agent results report only the rate, and most released trajectories come from frontier models with generous budgets.</p>
+<p>This paper reports the other side for small open models under tight limits. The setting is Kaggle&rsquo;s Gemma 4 Developer Agent competition [30]. Every main-track entry runs the organisers&rsquo; harness with the same 4-bit Gemma 4 31B checkpoint on four NVIDIA L4 GPUs, and the public notebook that became our baseline [31] gives the agent 28 counted tool calls and 8 minutes per task. Over eight weeks we tried to improve that agent and failed. To measure our changes we ran the organisers&rsquo; evaluator, in Kaggle&rsquo;s own container image and with the exact checkpoint, on public tasks, recorded every model call, and kept every run. The result is a record of 14,182 runs, most of them failures, which we release as SWE-Groundwork.</p>
+<p>We report three findings.</p>
+<ol>
+<li><strong>Failed runs mostly reach the right code</strong> (Section 4). In 73.9% of failed 31B runs the final patch edits at least one main file of the reference fix, and in 52.1% it edits all of them. The run then ends with a patch that the hidden tests reject. Nearly two thirds of failed runs end with the agent&rsquo;s own submission while budget remains, after as many tool calls as a solved run (median 16). This agrees with recent trajectory studies of frontier agents [11, 13], and extends the finding to a 4-bit 31B model and to a model with about 4.5 billion effective parameters.</li>
+<li><strong>Nothing we changed or trained was shown to help</strong> (Sections 6 to 8). Eighteen adapters and 32 measured agent changes never beat the plain notebook by more than our measurement noise. We report each with its bar, its control and the place it was measured, and the failures that no aggregate check of the training data revealed (Section 9).</li>
+<li><strong>The competition&rsquo;s scores could not have shown a small gain</strong> (Section 5). Identical files moved by up to 0.07 on each half of the hidden set; the public and private scores of our notebook-based submissions were unrelated; the two submissions we chose by public score scored 0.13 and 0.10 on the private board, while seven of our other notebook-based submissions scored 0.15 to 0.18 there.</li>
+</ol>
+<p class="runin"><strong>Contributions.</strong> (i) An open dataset of 14,182 agent runs, solved and failed, with full conversations, exact completion token ids for the Gemma models, labels for where each failed patch landed and how each run ended, and 1,014 tasks validated three times in Kaggle&rsquo;s container image. (ii) A failure anatomy of two small open models under a fixed budget, computed by a script that ships with the data. (iii) A set of negative results with pre-set bars, controls and places of measurement. (iv) The checks we built after each silent failure, and a public record of the errors in our own earlier report [33].</p>
+<p>What we do not claim: that any method we tried cannot work at larger scale, that our lab ranks agents as the competition&rsquo;s scorer would, or that our findings carry to other harnesses, languages or models without being measured there.</p>
+<h2>2 Setting</h2>
+<p class="runin"><strong>The competition.</strong> An entry is a small bundle for a fixed harness: prompts, a selection of tools, sampling settings, per-task limits, optional sub-agents and an optional LoRA adapter [30]. The harness (<code>swegemma</code>, on Google&rsquo;s Agent Development Kit) gives the agent tools to read, write and edit files, run shell commands, query a code graph and submit a patch. The model is Gemma 4 31B, instruction-tuned and quantisation-aware trained [29], served by vLLM with 4-bit weights on four NVIDIA L4 GPUs. The hidden test set holds about 120 issues from private repositories, each checked to be solvable by a frontier model, split evenly between a public and a private leaderboard; a whole submission must finish within one 12-hour session. A score is the share of tasks whose hidden tests pass after the agent&rsquo;s patch. Participants inferred from score truncation that the public board holds 58 tasks; every public score of ours is consistent with that. Teams pick two submissions, and the private board alone decides the ranking.</p>
+<p class="runin"><strong>The agent.</strong> All Gemma runs use one agent, the public notebook &ldquo;Gemma 4 Agent: Budget-Fit Single Agent&rdquo; by W. E. Henao [31] (called <em>fit</em> below), unchanged unless an experiment says otherwise. Its limits are 28 counted tool calls, 80 model turns, 240 seconds per shell command and 8 minutes per task; <code>submit_patch</code> and <code>get_status</code> do not count against the 28. Its tools are <code>run_command</code>, <code>read_file</code>, <code>edit_file</code>, <code>write_file</code>, <code>get_status</code>, <code>submit_patch</code> and three code-graph tools. The harness asks for at most 4,096 thinking tokens per call, and in the organisers&rsquo; published configuration, once a prompt passes 14,336 tokens, it summarises the older part of the conversation and continues from the summary. When the counted calls are used up, further counted calls are refused and the loop ends after the current turn; the agent can still submit within that turn.</p>
+<p class="runin"><strong>Three places of measurement.</strong> We distinguish them throughout and never mix their numbers. The <em>board</em> is the competition&rsquo;s leaderboard on hidden tasks (one score per submission, at most one submission a day). The <em>Kaggle harness</em> is the organisers&rsquo; evaluator run in a Kaggle notebook, with the exact model, on public tasks. The <em>lab</em> is the same evaluator on our own GPUs, in Kaggle&rsquo;s container image with an identical package list and the exact checkpoint, with a recording proxy between agent and model. The lab differs from the scorer in four known ways: our own model server, several runs in parallel on one server, replies held back to the competition&rsquo;s measured speed rather than produced at it, and network access inside the sandbox (one recorded run used it). We use the lab to count behaviour, not to rank agents.</p>
+<h2>3 The record</h2>
+<p class="runin"><strong>Tasks.</strong> A task is a repository at a base commit, an issue text, a reference fix and hidden tests. We ran public tasks from SWE-rebench [7] and from a public Kaggle set by Mobassir [32] (2,047 tasks, released as ids with their sources), and 1,014 tasks we mined from the histories of 341 permissively licensed repositories (released in full). A task enters a run set only if, in Kaggle&rsquo;s image, the reference fix passes the hidden tests and the empty patch fails them, in each of three independent checks; all 1,014 own tasks passed every check (1,012 in three of three, 2 in six of six). We adopted this rule after finding that 9 of 37 failures of the plain agent on one early set were our lab&rsquo;s fault (packages Kaggle has and our image lacked), and the rule was costly: of 100 public candidate tasks we sampled, only 19 were valid in Kaggle&rsquo;s image. Tasks of the competition and runs on its repositories were excluded from the release.</p>
+<p class="runin"><strong>What a run keeps.</strong> The conversation as the model saw it, segment by segment across summaries; the model&rsquo;s thinking; every tool call and reply; the final patch, byte for byte; the last 20,000 characters of the hidden tests&rsquo; output; per-call timing and token counts; and, for the Gemma models, the token ids of every completion. The organisers&rsquo; tool descriptions and task rules state no licence, so they are replaced by a hash and a pointer; for the same reason only completion token ids are released, not prompt ids. Email addresses, lab paths and host names were replaced. We tested each cleaning step with planted strings before trusting it: the first version of our secret scanner missed 42 of 101 planted strings (in JSON a line break is the two characters <code>\n</code>, so a key at the start of a line had no word boundary), the fixed scanner caught 107 of 107, and the run cleaner caught 109 of 109 planted secrets and private strings.</p>
+<p class="runin"><strong>Labels.</strong> Each run carries labels computed from its own record. <em>Main files</em> of a reference fix are its changed files other than <code>__init__.py</code>, documentation, changelogs, tests and packaging files; when a fix has only such files, all of them count. For each failed run we record how many main files the patch touches (<code>reference_files_edited</code>), whether the agent called <code>submit_patch</code>, how the run ended, the call of its first source edit, refused and repeated calls, summaries, scratch scripts left in the patch, and whether a thought matches a word pattern for recalling the upstream fix. A field guide ships with the data.</p>
+<p class="tcap"><strong>Table 1.</strong> The runs in the release. Solve rates count only runs of the plain agent on task sets that were not chosen by earlier results; the three sets ran different tasks under different conditions and are not comparable.</p>
+<table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Runs</th>
+<th>Solved</th>
+<th>Failed</th>
+<th>Tasks</th>
+<th>Repositories</th>
+<th>Recorded (2026)</th>
+<th>Plain solve rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemma 4 31B (4-bit)</td>
+<td>6,146</td>
+<td>2,404</td>
+<td>3,742</td>
+<td>2,157</td>
+<td>693</td>
+<td>Nov 13 to 23</td>
+<td>1,978 / 5,192 (38.1%)</td>
+</tr>
+<tr>
+<td>Gemma 4 E4B (4-bit)</td>
+<td>6,620</td>
+<td>1,764</td>
+<td>4,856</td>
+<td>1,336</td>
+<td>452</td>
+<td>Nov 14 to 30</td>
+<td>1,186 / 4,598 (25.8%)</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash (teacher)</td>
+<td>1,416</td>
+<td>946</td>
+<td>470</td>
+<td>246</td>
+<td>20</td>
+<td>Nov 10</td>
+<td>648 / 1,021 (63.5%)</td>
+</tr>
+<tr>
+<td>All</td>
+<td>14,182</td>
+<td>5,114</td>
+<td>9,068</td>
+<td>2,285 distinct</td>
+<td>693 distinct</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The two Gemma sets hold 193.1 million tokens of conversation when every message is counted once (106.9 million for 31B, 86.2 million for E4B); the models generated 90.0 million tokens over all calls. Solved runs cover 972 distinct tasks for 31B and 515 for E4B; on 287 tasks (31B) and 288 (E4B) the plain agent both resolved and failed the same task, which gives natural pairs for preference training. The teacher ran with a 16-minute limit, its tests ran before our lab used Kaggle&rsquo;s image, and it has no token ids. The release also contains the training set of every adapter in Sections 7 and 8, as recipes that point to runs and calls, and the 63 experiments of Appendix A.</p>
+<h2>4 Where failed runs fail</h2>
+<p class="tcap"><strong>Table 2.</strong> Failed runs of the plain agent, by what the final patch touched and how the run ended (lab). Each block sums to 100%.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>31B (3,214 failed)</th>
+<th>E4B (3,412 failed)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>What the patch touched</em></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Every main file of the reference fix</td>
+<td>1,675 (52.1%)</td>
+<td>2,129 (62.4%)</td>
+</tr>
+<tr>
+<td>Some but not all of its main files</td>
+<td>701 (21.8%)</td>
+<td>478 (14.0%)</td>
+</tr>
+<tr>
+<td>Only other files</td>
+<td>581 (18.1%)</td>
+<td>595 (17.4%)</td>
+</tr>
+<tr>
+<td>No patch, or a patch that did not apply</td>
+<td>257 (8.0%)</td>
+<td>210 (6.2%)</td>
+</tr>
+<tr>
+<td><em>How the run ended</em></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Submitted with calls and time left</td>
+<td>1,986 (61.8%)</td>
+<td>3,348 (98.1%)</td>
+</tr>
+<tr>
+<td>Used all 28 counted tool calls</td>
+<td>928 (28.9%)</td>
+<td>34 (1.0%)</td>
+</tr>
+<tr>
+<td>Time limit (8 minutes)</td>
+<td>294 (9.1%)</td>
+<td>27 (0.8%)</td>
+</tr>
+<tr>
+<td>Other (turn limit, patch errors)</td>
+<td>6 (0.2%)</td>
+<td>3 (0.1%)</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="figures/fig1_failed_runs.svg" alt="Figure 1"><figcaption><b>Figure 1.</b> Failed runs of the plain agent (Table 2). (a) Most failed patches touch the files of the reference fix; half touch all of them. (b) Most failed runs end with the agent's own submission while budget remains; for E4B nearly all do.</figcaption></figure>
+
+<p class="runin"><strong>The common failure is the fix, not the search.</strong> In three of four failed 31B runs the agent changed a file that the real fix changes, and in half it changed every such file, then submitted a patch the tests rejected. E4B shows the same picture (76.4% and 62.4%). About one failed run in four never touched a main file of the fix (26.1% for 31B, 23.6% for E4B, including runs without a patch). File-level agreement is a coarse measure (a patch can touch the right file and miss the right function), so these shares are an upper bound on correct localisation; but they bound the other side too: at most about a quarter of failures can be blamed on not reaching the right file. The teacher, a stronger model with twice the time, fails the same way more often (89.8% and 71.8% of its 373 failed plain runs).</p>
+<p class="runin"><strong>The agent stops by itself, with budget left.</strong> 61.8% of failed 31B runs end with the agent&rsquo;s own submission while calls and time remain. These runs look like solved runs from the outside: a median of 16 tool calls and 192 seconds, against 16 calls and 170 seconds for solved runs. Another 28.9% use all 28 counted calls first and then submit or are cut; time ends only 9.1%. The E4B agent fails faster: 98.1% of its failed runs submit with budget left, after a median of 8 tool calls and 91 seconds. Our release labels the 914 31B runs that used every call and then submitted as <code>stopped_by_itself</code>, because the harness reported no limit; anyone counting &ldquo;stopped by itself&rdquo; from that label alone should compare <code>tool_calls</code> with the cap, as Table 2 does; the label alone gives 90.2%.</p>
+<p class="runin"><strong>Relation to prior work.</strong> Majgaonkar et al. found that 72 to 81% of failed trajectories of OpenHands, SWE-agent and Prometheus on SWE-bench identify the problematic files [11]; Kim et al. found that 60 to 69% of failures of capable models on SWE-agent and OpenHands reach and edit the correct functions yet produce incorrect patches [13]. Our file-level shares (73.9% and 76.4%) fall in the same range for small 4-bit models under an 8-minute limit, on tasks from 693 repositories. That the pattern holds from frontier models down to a model with about 4.5 billion effective parameters suggests that, in this harness, the place to look for gains is the step from the right file to the right change.</p>
+<p class="runin"><strong>Three ceilings we measured before building anything.</strong></p>
+<p class="runin"><em>Broken edit calls.</em> 22% of the 31B&rsquo;s <code>edit_file</code> calls lose a required parameter and are refused (a count over 3,731 recorded runs). Failed runs that end on a broken edit the agent never repaired are 4.3% of all runs, so a perfect edit tool could recover at most a few points.</p>
+<p class="runin"><em>A second attempt.</em> On 1,711 tasks with two independent plain attempts in the release, one attempt resolves 38.7% and at least one of the two resolves 44.4%; the attempts disagree on 194 tasks. A perfect pick between two attempts is therefore worth about six points. The best selector we built without access to the hidden tests, measured offline on 1,586 tasks of our earlier records (41.9% for one attempt, 47.1% for a perfect pick), reached 43.2 to 43.4%: about a quarter of the available gain.</p>
+<p class="runin"><em>Lost context.</em> 77.3% of failed 31B runs were summarised at least once, and offline 84% of failed runs lost the task text from their context after a summary. Since models also use long contexts unevenly [28], we tested keeping the task text at the end of the system prompt; it gave 18 of 52 in the Kaggle harness, against 21 and 20 for the plain agent (bar: 25).</p>
+<h2>5 What the board could and could not show</h2>
+<p class="tcap"><strong>Table 3.</strong> All our submissions with their public and private scores, read from the competition&rsquo;s submission list after the close. The public board holds about 58 tasks, so one task is about 0.017.</p>
+<table>
+<thead>
+<tr>
+<th>Submission</th>
+<th>Date (2026)</th>
+<th>Public</th>
+<th>Private</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fit, unchanged (our first final pick)</td>
+<td>Oct 7</td>
+<td>0.22</td>
+<td>0.13</td>
+</tr>
+<tr>
+<td>fit, same files (our second final pick)</td>
+<td>Oct 7</td>
+<td>0.17</td>
+<td>0.10</td>
+</tr>
+<tr>
+<td>fit, same files, verified against the first</td>
+<td>Oct 16</td>
+<td>0.15</td>
+<td>0.13</td>
+</tr>
+<tr>
+<td>fit, same files</td>
+<td>Nov 29</td>
+<td>0.17</td>
+<td>0.17</td>
+</tr>
+<tr>
+<td>fx5: fit without the three code-graph tools</td>
+<td>Oct 14</td>
+<td>0.13</td>
+<td>0.18</td>
+</tr>
+<tr>
+<td>fx5, same files</td>
+<td>Oct 15</td>
+<td>0.13</td>
+<td>0.17</td>
+</tr>
+<tr>
+<td>fit2: fit plus six sentences of advice</td>
+<td>Oct 6</td>
+<td>0.12</td>
+<td>0.12</td>
+</tr>
+<tr>
+<td>fit6: fit with 6 minutes</td>
+<td>Oct 8</td>
+<td>0.10</td>
+<td>0.12</td>
+</tr>
+<tr>
+<td>fit10: fit with 10 minutes</td>
+<td>Nov 6</td>
+<td>0.12</td>
+<td>0.15</td>
+</tr>
+<tr>
+<td>fit + adapter p31a (7 minutes)</td>
+<td>Nov 20</td>
+<td>0.17</td>
+<td>0.18</td>
+</tr>
+<tr>
+<td>fit + adapter e31a (7 minutes)</td>
+<td>Nov 22</td>
+<td>0.15</td>
+<td>0.15</td>
+</tr>
+<tr>
+<td>fit + adapter e31a (8 minutes)</td>
+<td>Nov 23</td>
+<td>0.17</td>
+<td>0.15</td>
+</tr>
+<tr>
+<td>kit: our controller-script agent, no thinking</td>
+<td>Oct 3</td>
+<td>0.12</td>
+<td>0.06</td>
+</tr>
+<tr>
+<td>kit with thinking</td>
+<td>Oct 4</td>
+<td>0.13</td>
+<td>0.08</td>
+</tr>
+<tr>
+<td>kit with thinking, same files</td>
+<td>Oct 5</td>
+<td>0.12</td>
+<td>0.12</td>
+</tr>
+<tr>
+<td>think8: kit with fit&rsquo;s limits</td>
+<td>Oct 10</td>
+<td>0.13</td>
+<td>0.08</td>
+</tr>
+<tr>
+<td>fx11: fit with a 1,024-token thinking budget</td>
+<td>Oct 21</td>
+<td>no score (the scorer&rsquo;s run failed)</td>
+<td></td>
+</tr>
+<tr>
+<td>iso1: fit with an explorer sub-agent</td>
+<td>Nov 7</td>
+<td>no score (error, cause unknown)</td>
+<td></td>
+</tr>
+<tr>
+<td>fit on Gemma 4 E4B (small-model track)</td>
+<td>Nov 14</td>
+<td>0.05</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>E4B, up to four attempts and an overlap pick</td>
+<td>Nov 26</td>
+<td>0.01</td>
+<td>0.01</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="figures/fig2_board.svg" alt="Figure 2"><figcaption><b>Figure 2.</b> Public and private scores of every scored submission (Table 3). Identical files spread across about four tasks on each half; the order of the notebook-based submissions on the public board does not survive on the private board.</figcaption></figure>
+
+<p class="runin"><strong>Identical files.</strong> The four submissions of the unchanged notebook scored 0.22, 0.17, 0.15 and 0.17 on the public board and 0.13, 0.10, 0.13 and 0.17 on the private board. On each half the spread is about four tasks. Mobassir estimated the standard deviation of one draw of identical files at 1.53 tasks [32], and our largest paired lab comparison (E4B, 141 tasks with four runs per arm, one server, one session) gave a standard deviation of 10.3 tasks for the difference of two arms&rsquo; totals over 564 runs each. Every change we tried was expected to move a score by a few tasks at most.</p>
+<p class="runin"><strong>Choosing on the public score selected luck.</strong> We chose our two final submissions by their public scores, 0.22 and 0.17. On the private board they scored 0.13 and 0.10, the first equal to the private mean of the four identical submissions (0.1325) and the second the lowest of them. Picking the highest of several noisy draws picks the luckiest one, and the excess does not carry to new tasks [21, 22]. Two submissions we did not pick scored 0.18 on the private board: p31a, which scored 0.17 public, and fx5, which scored 0.13 public.</p>
+<p class="runin"><strong>The two halves disagree on order.</strong> Across the twelve submissions built on the notebook (the first twelve rows of Table 3), the public and private scores are uncorrelated (Pearson r = 0.00, Spearman 0.13; n = 12, so the estimate is wide). The public board ranks the plain notebook above fx5 (0.15 to 0.22 against 0.13 twice); the private board ranks fx5 above it (0.17 and 0.18 against 0.10 to 0.17). Summed over both halves, about 116 tasks, the two average 0.31 and 0.305. The board did separate one thing: our controller-script agent (kit) was below the notebook family on both halves (public mean 0.125 against 0.150; private 0.085 against 0.146), the only difference between 31B agents in our record large enough to see in single draws.</p>
+<p>This is not a claim that the board was uninformative or unfair. It is a statement about resolution: with about 58 tasks per half and an agent whose runs vary from draw to draw, a single score cannot rank agents whose true difference is a few tasks, and every change we made was of that size. Roelofs et al. found little adaptive overfitting across more than one hundred Kaggle competitions [22]; those were classification competitions, whereas here each half is about 58 agent tasks and the agent&rsquo;s own sampling adds variance even on fixed tasks. Mobassir reached the same conclusion from power calculations in this competition [32].</p>
+<h2>6 Changing the agent</h2>
+<p>Before and alongside training we measured 25 changes or alternatives to the 31B agent and 7 for E4B (Appendix A). Each was measured against a control fixed before the run, in most cases the unchanged notebook, first in the Kaggle harness, bench or lab on public tasks and, for the most promising, on the board. None was shown better. The informative results are about mechanism.</p>
+<p class="runin"><strong>Advice in the prompt is not followed.</strong> fit2 added six sentences of advice; one told the agent to run <code>git status</code> after a context summary, and it did so 0 times in 26 occasions. fit2 scored 0.12 public and 0.12 private.</p>
+<p class="runin"><strong>Format is copied, and copying it did not raise solves.</strong> A worked example in the model&rsquo;s native call format cut broken edit calls to 0 or 1 per pass, but solves stayed at 9, 11 and 13 of 31 against 8 to 12 for plain (measured with the organisers&rsquo; code and the model served through an API).</p>
+<p class="runin"><strong>More structure did not help.</strong> A reviewer after the solver spent the clock and undid three correct patches (8 of 31 against 11 in the Kaggle harness). A judge with three parallel thinkers solved 9 of 39 against 7.33 for one thinker, a ratio of 1.23 against a bar of 1.5; 170 of its 234 answers hit a 6,000-token limit while thinking.</p>
+<p class="runin"><strong>More budget did not help, and less thinking hurt.</strong> 32 calls instead of 28 gave 4 of 15 against 6 (the extra calls went to reading). Editing by scripts instead of the edit tool gave 8 of 30 against 13, with more timeouts. Thinking budgets of 1,024 and 2,048 tokens solved 9.0 and 9.0 per sample against 11.5 at 4,096 (bar: +4). Six and ten minutes instead of eight scored 0.10 and 0.12 public, 0.12 and 0.15 private. A retry at temperature 1.0 on failed tasks solved 7 of 65, against 5 for a plain retry (bar: 10 and twice the plain retry).</p>
+<p class="runin"><strong>A gain on public code did not carry to private code.</strong> Our controller-script agent with thinking solved 11 of 31 public tasks against 6 for its first version in the Kaggle harness, and moved the public board by one task (0.12 to 0.13); on the private board the two scored 0.06 and 0.08 (0.12 for a second submission of the same files). We had called an earlier change an improvement on lab reasoning before the board disagreed; that is how we arrived at the measurement rules of Sections 2 and 5.</p>
+<h2>7 Fine-tuning that did not help</h2>
+<p>We trained LoRA adapters [23] with QLoRA [24] on a 4-bit base of the same model and served them on the competition&rsquo;s exact quantised checkpoint. The bar and the control of each run were written before it started; &ldquo;plain&rdquo; is the unchanged agent in the same place and session where possible.</p>
+<p class="tcap"><strong>Table 4.</strong> The 31B adapters (place in brackets; lab results on 105 or 52 held-out tasks from repositories never trained on).</p>
+<table>
+<thead>
+<tr>
+<th>Adapter</th>
+<th>Method and data</th>
+<th>Result</th>
+<th>Plain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>g0-qv8</td>
+<td>SFT, 200 expert runs converted to the harness format</td>
+<td>3 of 16 (old lab)</td>
+<td>8 of 16</td>
+</tr>
+<tr>
+<td>g1-b18</td>
+<td>SFT, 120 runs of at most 18 calls</td>
+<td>5 of 20 (old lab)</td>
+<td>8 of 20</td>
+</tr>
+<tr>
+<td>v1, after one epoch</td>
+<td>SFT, 288 audited teacher runs</td>
+<td>12 of 52, 21 looping runs (lab)</td>
+<td>15 of 52, 7 looping</td>
+</tr>
+<tr>
+<td>v1b</td>
+<td>SFT, the same data filtered against loops</td>
+<td>6 of 52 after one epoch, 1 of 52 after two (lab)</td>
+<td>15 of 52</td>
+</tr>
+<tr>
+<td>p31a</td>
+<td>SFT, 81 of its own solved runs</td>
+<td>46 and 43 of 105 (lab); 18 and 20 of 52 (Kaggle harness); 0.17 public, 0.18 private</td>
+<td>38 and 46; 20 of 52</td>
+</tr>
+<tr>
+<td>e31a</td>
+<td>SFT, 453 of its own solved runs</td>
+<td>43 and 43 of 105 at 7 min, 41 and 42 at 8 min (lab); board 0.15 (7 min) and 0.17 (8 min) public, 0.15 and 0.15 private</td>
+<td>42 and 43</td>
+</tr>
+<tr>
+<td>d31a</td>
+<td>DPO, 118 pairs of its own runs (beta 0.1 on per-token mean scores, imitation weight 1.0)</td>
+<td>21 of 52 (Kaggle harness); 13 of 20 held-out pairs ranked right</td>
+<td>21 of 52</td>
+</tr>
+<tr>
+<td>d31a-v2</td>
+<td>DPO, 122 pairs (beta 3 on mean scores, imitation weight 0.1)</td>
+<td>10 of 20 held-out pairs</td>
+<td>chance: 10</td>
+</tr>
+<tr>
+<td>kto1a</td>
+<td>KTO, 866 of its own runs</td>
+<td>stopped by its rule at step 8 of 54</td>
+<td></td>
+</tr>
+<tr>
+<td>kto1n</td>
+<td>KTO with an imitation term</td>
+<td>10 of 20 held-out pairs at step 16 (bar 13)</td>
+<td>chance: 10</td>
+</tr>
+<tr>
+<td>kto1x</td>
+<td>KTO on the edit calls only</td>
+<td>8 of 20 held-out pairs at step 16 (bar 13)</td>
+<td>chance: 10</td>
+</tr>
+</tbody>
+</table>
+<p class="runin"><strong>Own solved runs gave about plain; a stronger model&rsquo;s runs made it worse.</strong> The adapters trained on the model&rsquo;s own solved runs (rejection-sampling fine-tuning, as in STaR [27]) ended level with plain: p31a passed its pre-set bar in the lab but within the noise, scored 18 and 20 of 52 against 20 in the Kaggle harness, and scored 0.17 public (inside the plain notebook&rsquo;s range) and 0.18 private (about one task above the plain notebook&rsquo;s best private score, and equal to the better of fx5&rsquo;s two); e31a doubled its time-limit cuts and runs without a patch, failing its damage limits. The adapters trained on a stronger model&rsquo;s runs learned that model&rsquo;s habits without its accuracy and lost to plain on held-out repositories (Section 9).</p>
+<p class="runin"><strong>Preference training learned nothing that held.</strong> d31a matched plain in the Kaggle harness (21 of 52 each). It scored each run by the mean log-probability of its tokens, to avoid rewarding short failed runs, but kept beta at 0.1, a value suited to summed scores. Its margins stayed near 1e-4, so the preference term pulled about twenty times less than the imitation term, and the adapter mostly imitated the chosen runs. d31a-v2 used a beta suited to mean scores (3) and a small imitation weight (0.1), and ranked held-out pairs at chance. KTO [26] was stopped by its own rules before it learned a preference. These were single rounds on 118 to 122 pairs (DPO) and up to 866 runs (KTO). In the same competition Mobassir reported a pooled gain of 3.5 points (95% bootstrap CI +0.8 to +6.2) from on-policy trajectory DPO [25] with beta 0.1 and an imitation weight of 1 applied to summed token log-probabilities, trained on 295 pairs from 148 tasks and measured on two held-out sets of 197 and 100 tasks with two seeds each [32]. The gain was concentrated on tasks whose statement restates the fix (a consistent lead, not a proven effect); the larger holdout had been examined about 18 times during development, which biases it upward, as the author notes; and on the board it gave 9 and 9 tasks against 8 for its base, a difference inside the board&rsquo;s noise. It is a lead, not a gain confirmed on hidden tasks. Our d31a therefore did not test that recipe: it differed in the scale of its scores, and d31a-v2, which corrected the scale, differed in pair count, task mix and the absence of a split by statement type, any of which could hide a gain of that size. We report that our preference training did not help, not that preference training cannot.</p>
+<h2>8 The small model</h2>
+<p>Gemma 4 E4B, the competition&rsquo;s small-model track, ran the same agent: 0.05 public and 0.03 private on the board, and 17 of 105 on our held-out lab set. We tried more for it than for the 31B, and nothing held (bars of +4 of 105 unless noted).</p>
+<p class="runin"><strong>Prompts and sampling.</strong> A reproduce-first prompt and an edit-discipline prompt both gave 13 of 105; temperature 0 gave 14 with the plain prompt and 19 with the edit-discipline prompt; a solver with a checker gave 18; plain gave 17.</p>
+<p class="runin"><strong>Adapters.</strong> SFT on 71 of its own solved runs gave 16 (one epoch) and 17 (three epochs) against 18 and 17 to 18. An adapter trained on the 31B&rsquo;s solved runs copied the bigger model&rsquo;s long workflow without its accuracy: 17 of its 35 runs ended without a patch, its runs repeated a call back to back 420 times against 9 to 16 times in each plain pass over 105 tasks, and it was stopped at 2 of 35. The largest test, on-policy SFT on 520 of its own solved runs (sft1), ran side by side with plain on 141 tasks four times each on one server: 184 against 190 of 564, with a bar of +18. A DPO adapter on 188 length-matched pairs (dpo1) ranked held-out pairs at chance (10 of 20) and tied sft1 on a separate set (94 of 240 each).</p>
+<p class="runin"><strong>A real bug whose repair changed nothing.</strong> The E4B checkpoint copied lines wrongly in 25 of 40 checked copies. A weight repair at two adapter ranks brought that to 0, and the resolve rate did not move: 30 and 33 of 210 against 32 for plain.</p>
+<p class="runin"><strong>More attempts.</strong> A coordinator that let the solver try up to four times in 4.75 minutes and picked a patch by overlap looked like 21 against 17 when its pick was simulated offline; in the lab it solved 13 and 14 of 105 against 12 and 15 for plain (the release keeps 96 runs of each pass, without runs whose model calls failed, of which 13 and 13 were solved), and it scored 0.01 on both boards. A toolbox agent written for E4B gave 57 of 396 against 65 in the Kaggle harness (bar: +9).</p>
+<h2>9 What broke silently, and the checks</h2>
+<p>Several adapters failed in ways that no aggregate count of their training data showed. Each is cheap to detect once known, and each check now ships with the release.</p>
+<p class="runin"><strong>Style, not content (v1).</strong> The 288 teacher runs behind v1 passed every content audit, but 32% of the 1,588 trained calls carried a thought under 25 tokens, and 94% of the calls kept only as context had none, unlike Gemma&rsquo;s own runs. In the Kaggle harness the adapter cycled the same searches: 38 repeated identical messages on 10 tasks where the base had 1.</p>
+<p class="runin"><strong>One position emptied by a filter (v1b).</strong> Filtering v1&rsquo;s data against loops left 30 trained answers that open a turn, 5 of them empty (v1 had 173, 7 empty). The adapter ended its turn at once in 46 of 52 runs. One request per task showed it: on three held-out tasks, the probability that its first token after the task was end-of-turn was 0.50 to 0.70, its most likely token, against about 0 for the base and 0.03 to 0.14 for v1.</p>
+<p class="runin"><strong>A template that differs from the model.</strong> Re-rendering recorded runs with the model&rsquo;s chat template reproduces the recorded completion tokens in 1,275 of 1,376 calls for 31B and 749 of 788 for E4B (60 random runs each). The differences (argument order, calls the server&rsquo;s parser repaired, stop tokens) are what an adapter learns when trained on rendered text, so the release&rsquo;s sequence builder trains on recorded token ids instead.</p>
+<p class="runin"><strong>A loss term that drowned another (d31a)</strong> and <strong>a converter&rsquo;s artefacts (g0-qv8)</strong>, which the adapter copied, complete the list.</p>
+<p class="runin"><strong>The five checks.</strong> (1) <em>Loops</em>: count trained calls with short or no thoughts, chains of them, repeated calls and very wide searches. (2) <em>Turn starts</em>: count trained answers that open a turn and how many are empty. (3) <em>Recall</em>: flag thoughts that lean on the repository&rsquo;s history or the grader. (4) <em>First token</em>: ask the served adapter for its first token on a few tasks and compare the probability of an empty answer with the base. (5) <em>Reference</em>: in the image the agent will run in, the reference fix must pass and the empty patch must fail, repeatedly. Checks (1) to (3) run on the data in minutes; check (4) needs one request per task to a served adapter. Each answers a failure we paid for: (1) v1, (2) and (4) v1b, (3) the teacher data, (5) our early lab.</p>
+<h2>10 Contamination and the teacher</h2>
+<p>The repositories are public and the models have likely seen them. In 1,105 of the 1,416 teacher runs (78.0%) a thought matches our word pattern for recalling the upstream fix or talking about the grader (&ldquo;upstream&rdquo;, &ldquo;I recall&rdquo;, &ldquo;hidden tests&rdquo;), against 140 of 6,146 31B runs (2.3%) and 225 of 6,620 E4B runs (3.4%). The pattern is crude and we read only a sample, but the gap is large enough that a teacher&rsquo;s solves on public code should not be read as skill on unseen code, and that training on them can teach recall; this agrees with the leakage and memorisation effects reported for SWE-bench [17, 18]. In a 12-task screen of Gemma&rsquo;s failures, DeepSeek V4.1 Flash solved 4; the other teachers, including models four to five times dearer per token, solved 0 to 4.</p>
+<h2>11 Related work</h2>
+<p class="runin"><strong>Benchmarks and agents.</strong> SWE-bench made real issues with hidden tests the unit of evaluation for coding agents [1]; SWE-agent showed that the interface between model and repository changes results [2]; OpenHands provides an open agent platform [3]; Agentless reached competitive results with a fixed localise-repair-validate pipeline [4]. Our agent is closest to a single tool-using loop under a hard budget.</p>
+<p class="runin"><strong>Training data and environments.</strong> SWE-Gym trained agents and verifiers on executable environments [5], SWE-smith scaled task synthesis [6], SWE-rebench built a pipeline for fresh, decontaminated tasks, which we use [7], and SWE-RL applied reinforcement learning to software evolution data [8]. Released trajectories that include failed runs exist, for example about 80,000 SWE-agent trajectories with their evaluation logs [9]. Our release differs in what it fixes and what it adds: two small open models in the exact quantised checkpoints of a competition scorer, one harness with hard limits, exact completion token ids, labels aligned with the reference fix, and the training sets and experiments that used them.</p>
+<p class="runin"><strong>Trajectory and failure studies.</strong> Bouzenia and Pradel analysed thought-action-result trajectories of three agents [10]; Majgaonkar et al. compared success and failure trajectories and measured file-level localisation in failures [11]; Liu et al. built a taxonomy from 150 failed instances [12]; Kim et al. decomposed 16,758 trajectories into search, read and edit stages and found that most failures of capable models reach the right functions [13]; Al-Haque and Johnson related task structure to difficulty [14]; Cemri et al. studied why multi-agent systems fail [15]. Our failure anatomy confirms the localisation result of [11, 13] for small 4-bit models under tight limits and adds how runs end relative to their budget.</p>
+<p class="runin"><strong>Evaluation validity and noise.</strong> Tests can accept incorrect patches [16, 17], models can recall benchmark repositories [18], and evaluation scores need error bars and paired comparisons [19, 20]. Reusing a holdout can be bounded [21], and Kaggle&rsquo;s classification competitions showed little adaptive overfitting [22]; our case is the small-test, high-variance end of that range.</p>
+<h2>12 Limitations</h2>
+<p>The record comes from our lab, not the competition&rsquo;s scorer, and from one agent design on Python repositories. The lab gave network access that the scorer does not, and ran several streams in parallel with replies paced to the scorer&rsquo;s speed. &ldquo;Main file&rdquo; is a file-level label: touching the right file is not the same as editing the right function, so the localisation shares are upper bounds. Solve rates are counted only on task sets not chosen by earlier results; sets chosen by earlier results are labelled and excluded. Solved runs are not clean: 510 of 2,404 solved 31B runs leave a scratch script in the patch. The teacher runs have no token ids and their tests ran before our lab used Kaggle&rsquo;s image. Several experiments ran once, and many lab comparisons have fewer than 105 tasks. A few experiment results in Appendix A were counted at the time on records that were cleaned later; where the released rows differ (the E4B multi-attempt passes and the repeated-call counts of one adapter), the paper says so and gives the released numbers. Our training ran on single GPUs on free cloud credit; the negative results say that these methods, at this scale and with these data, did not help, not that they cannot. The board data are twenty submissions of one team. Our earlier report of November 12, 2026 [33] contains two wrong sentences and five that were too strong; the list is released with the data.</p>
+<h2>13 Conclusion</h2>
+<p>Small open coding agents under a tight budget fail mostly after they have found the right code: they write the wrong change and submit it, usually with budget left. Changing the agent&rsquo;s prompt, tools, structure or limits did not change that, and neither did fine-tuning on its own or a stronger model&rsquo;s runs at our scale; several adapters broke in ways that only a check at one position or one token revealed. The competition&rsquo;s scores could not have told us otherwise, because identical files moved as much as our changes did. We release the record of both, the solved and the failed runs, with the tasks, training sets, experiments and checks, so that others with more compute can test whether the step from the right file to the right fix can be trained or engineered away.</p>
+<h2>Data and code availability</h2>
+<p>Dataset (runs, tasks, training sets, experiments, checks and tools): https://huggingface.co/datasets/francisjoseph-ml/swe-groundwork. Code, this paper and the scripts that recompute its numbers and figures (<code>paper/paper_numbers.py</code>, <code>paper/make_figures.py</code>): https://github.com/francisjoseph-ml/swe-groundwork. Our scripts, labels and texts are released under the Apache License 2.0; task contents keep the licences of their repositories (listed per repository), and the competition&rsquo;s harness texts are not included.</p>
+<h2>Acknowledgements</h2>
+<p>We thank the organisers of the Gemma 4 Developer Agent competition for the harness and the scorer, and Kaggle for its free GPU quota; W. E. Henao for the public notebook that served as our baseline; Mobassir for the public task set and the analysis of leaderboard resolution; and Nebius for the SWE-rebench tasks.</p><h2>References</h2><div class="refs"><p>[1] C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press, K. Narasimhan. SWE-bench: Can Language Models Resolve Real-World GitHub Issues? ICLR 2024. arXiv:2310.06770.</p>
+<p>[2] J. Yang, C. E. Jimenez, A. Wettig, K. Lieret, S. Yao, K. Narasimhan, O. Press. SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering. NeurIPS 2024. arXiv:2405.15793.</p>
+<p>[3] X. Wang et al. OpenHands: An Open Platform for AI Software Developers as Generalist Agents. ICLR 2025. arXiv:2407.16741.</p>
+<p>[4] C. S. Xia, Y. Deng, S. Dunn, L. Zhang. Agentless: Demystifying LLM-based Software Engineering Agents. arXiv:2407.01489, 2024.</p>
+<p>[5] J. Pan, X. Wang, G. Neubig, N. Jaitly, H. Ji, A. Suhr, Y. Zhang. Training Software Engineering Agents and Verifiers with SWE-Gym. ICML 2025. arXiv:2412.21139.</p>
+<p>[6] J. Yang, K. Lieret, C. E. Jimenez, A. Wettig, K. Khandpur, Y. Zhang, B. Hui, O. Press, L. Schmidt, D. Yang. SWE-smith: Scaling Data for Software Engineering Agents. arXiv:2504.21798, 2025.</p>
+<p>[7] I. Badertdinov et al. SWE-rebench: An Automated Pipeline for Task Collection and Decontaminated Evaluation of Software Engineering Agents. NeurIPS 2025. arXiv:2505.20411.</p>
+<p>[8] Y. Wei et al. SWE-RL: Advancing LLM Reasoning via Reinforcement Learning on Open Software Evolution. NeurIPS 2025. arXiv:2502.18449.</p>
+<p>[9] Nebius. SWE-agent-trajectories. Hugging Face dataset nebius/SWE-agent-trajectories, CC BY 4.0.</p>
+<p>[10] I. Bouzenia, M. Pradel. Understanding Software Engineering Agents: A Study of Thought-Action-Result Trajectories. ASE 2025. arXiv:2506.18824.</p>
+<p>[11] O. Majgaonkar, Z. Fei, X. Li, F. Sarro, H. Ye. Understanding Code Agent Behaviour: An Empirical Study of Success and Failure Trajectories. arXiv:2511.00197, 2025.</p>
+<p>[12] S. Liu, F. Liu, L. Li, X. Tan, Y. Zhu, X. Lian, L. Zhang. An Empirical Study on Failures in Automated Issue Solving. arXiv:2509.13941, 2025.</p>
+<p>[13] M. Kim, D. Wang, S. Cui, F. Farmahinifarahani, T. Y. Zhuo, S. Garg, B. Ray, R. Mukherjee, V. Kumar. Coherence Collapse: Diagnosing Why Code Agents Fail After Reaching the Right Code. arXiv:2603.24631, 2026.</p>
+<p>[14] E. Al-Haque, B. Johnson. What Makes Software Issue Resolution Tasks Difficult for Agents? ESEM 2026. arXiv:2608.18280.</p>
+<p>[15] M. Cemri et al. Why Do Multi-Agent LLM Systems Fail? arXiv:2503.13657, 2025.</p>
+<p>[16] Y. Wang, M. Pradel, Z. Liu. Are &ldquo;Solved Issues&rdquo; in SWE-bench Really Solved Correctly? An Empirical Study. ICSE 2026. arXiv:2503.15223.</p>
+<p>[17] R. Aleithan, H. Xue, M. M. Mohajer, E. Nnorom, G. Uddin, S. Wang. SWE-Bench+: Enhanced Coding Benchmark for LLMs. arXiv:2410.06992, 2024.</p>
+<p>[18] S. Liang, S. Garg, R. Zilouchian Moghaddam. The SWE-Bench Illusion: When State-of-the-Art LLMs Remember Instead of Reason. arXiv:2506.12286, 2025.</p>
+<p>[19] E. Miller. Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations. arXiv:2411.00640, 2024.</p>
+<p>[20] L. Madaan, A. K. Singh, R. Schaeffer, A. Poulton, S. Koyejo, P. Stenetorp, S. Narang, D. Hupkes. Quantifying Variance in Evaluation Benchmarks. arXiv:2406.10229, 2024.</p>
+<p>[21] A. Blum, M. Hardt. The Ladder: A Reliable Leaderboard for Machine Learning Competitions. ICML 2015. arXiv:1502.04585.</p>
+<p>[22] R. Roelofs, V. Shankar, B. Recht, S. Fridovich-Keil, M. Hardt, J. Miller, L. Schmidt. A Meta-Analysis of Overfitting in Machine Learning. NeurIPS 2019.</p>
+<p>[23] E. J. Hu, Y. Shen, P. Wallis, Z. Allen-Zhu, Y. Li, S. Wang, L. Wang, W. Chen. LoRA: Low-Rank Adaptation of Large Language Models. ICLR 2022. arXiv:2106.09685.</p>
+<p>[24] T. Dettmers, A. Pagnoni, A. Holtzman, L. Zettlemoyer. QLoRA: Efficient Finetuning of Quantized LLMs. NeurIPS 2023. arXiv:2305.14314.</p>
+<p>[25] R. Rafailov, A. Sharma, E. Mitchell, S. Ermon, C. D. Manning, C. Finn. Direct Preference Optimization: Your Language Model Is Secretly a Reward Model. NeurIPS 2023. arXiv:2305.18290.</p>
+<p>[26] K. Ethayarajh, W. Xu, N. Muennighoff, D. Jurafsky, D. Kiela. KTO: Model Alignment as Prospect Theoretic Optimization. ICML 2024. arXiv:2402.01306.</p>
+<p>[27] E. Zelikman, Y. Wu, J. Mu, N. D. Goodman. STaR: Bootstrapping Reasoning With Reasoning. NeurIPS 2022. arXiv:2203.14465.</p>
+<p>[28] N. F. Liu, K. Lin, J. Hewitt, A. Paranjape, M. Bevilacqua, F. Petroni, P. Liang. Lost in the Middle: How Language Models Use Long Contexts. TACL 2024. arXiv:2307.03172.</p>
+<p>[29] Google DeepMind. Gemma 4 model card. 2026. https://ai.google.dev/gemma/docs/core/model_card_4</p>
+<p>[30] Kaggle. Google - The Gemma 4 Developer Agent Competition. 2026. https://www.kaggle.com/competitions/gemma-4-developer-agent</p>
+<p>[31] W. E. Henao. Gemma 4 Agent: Budget-Fit Single Agent. Kaggle notebook, Apache License 2.0, 2026.</p>
+<p>[32] Mobassir. Why Your Leaderboard Can&rsquo;t See a 3-Point Gain. Kaggle notebook, 2026; dataset mobassir/swe-agent-eval-validity-gemma4.</p>
+<p>[33] F. Joseph. What Moves a 4-Bit Coding Agent, and What Silently Breaks It. Kaggle writeup, Gemma 4 Developer Agent Paper Track, November 2026. Errata: ERRATA.md in the dataset.</p></div><h2>Appendix A: every experiment</h2>
+<p>All 63 experiments of the release, generated from <code>experiments/experiments.jsonl</code>. Place: board, kaggle (the organisers&rsquo; harness in a Kaggle notebook), bench (the organisers&rsquo; code with the model served through an API), lab, old lab (our first local harness, later found faulty in five ways), train (a check on the trained weights), offline (counted on recorded runs). The bar was written before the run; a dash means the row is a measurement or a finding. Board results in this table are public scores; private scores are in Table 3.</p><table class="appendix"><thead><tr><th>Experiment</th><th>Model</th><th>Place</th><th>Idea</th><th>Result</th><th>Compared with</th><th>Bar</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>plain-fit</td><td>31B</td><td>board</td><td>A public notebook, unchanged (28 calls, 8 minutes)</td><td>0.22, 0.17, 0.15, 0.17</td><td>four submissions</td><td>-</td><td>baseline</td></tr>
+<tr><td>kit-v1</td><td>31B</td><td>board</td><td>Our own controller-script agent, no thinking, 4.5 min</td><td>0.12</td><td>plain-fit</td><td>-</td><td>worse</td></tr>
+<tr><td>kit-v1-think</td><td>31B</td><td>board</td><td>The same with thinking (budget 1,024)</td><td>0.13, 0.12</td><td>plain-fit</td><td>-</td><td>worse</td></tr>
+<tr><td>kit-solid</td><td>31B</td><td>kaggle</td><td>A check that runs related tests and import probes</td><td>9 of 31; with thinking 11 of 31</td><td>kit-v1-think 11 of 31</td><td>-</td><td>no gain</td></tr>
+<tr><td>kit-review</td><td>31B</td><td>kaggle</td><td>A solver, then a reviewer</td><td>8 of 31</td><td>11 of 31</td><td>-</td><td>worse</td></tr>
+<tr><td>kit-relay</td><td>31B</td><td>kaggle</td><td>A thinking solver that hands over to a fast finisher</td><td>10 of 31</td><td>11 of 31</td><td>-</td><td>no gain</td></tr>
+<tr><td>kit-plan</td><td>31B</td><td>old lab</td><td>A four-line plan before the first change</td><td>8 of 14</td><td>9 of 14</td><td>-</td><td>no gain</td></tr>
+<tr><td>kit-search-words</td><td>31B</td><td>old lab</td><td>More search terms for short titles</td><td>13 of 35</td><td>12 of 35</td><td>-</td><td>no gain</td></tr>
+<tr><td>think8</td><td>31B</td><td>board</td><td>Our agent with the public notebook&#x27;s limits</td><td>0.13</td><td>plain-fit</td><td>-</td><td>worse</td></tr>
+<tr><td>fit2</td><td>31B</td><td>board</td><td>Six sentences of advice in the prompt</td><td>0.12</td><td>plain-fit</td><td>-</td><td>worse</td></tr>
+<tr><td>fit6</td><td>31B</td><td>board</td><td>Time limit 8 to 6 minutes</td><td>0.10</td><td>plain-fit</td><td>-</td><td>worse</td></tr>
+<tr><td>fit10</td><td>31B</td><td>board</td><td>Time limit 8 to 10 minutes</td><td>0.12</td><td>plain-fit</td><td>-</td><td>worse</td></tr>
+<tr><td>fit-ex</td><td>31B</td><td>old lab</td><td>One edit example in the prompt</td><td>12 of 30; edits landed 38% in both</td><td>13 of 30</td><td>-</td><td>no gain</td></tr>
+<tr><td>fx1</td><td>31B</td><td>bench</td><td>Old thoughts not sent back</td><td>10 of 31, 11 time caps</td><td>plain 8 to 12 of 31</td><td>-</td><td>no gain</td></tr>
+<tr><td>fx2</td><td>31B</td><td>bench</td><td>fx1 and no graph tools</td><td>10 and 8 of 31</td><td>plain 8 to 12 of 31</td><td>-</td><td>no gain</td></tr>
+<tr><td>fx4</td><td>31B</td><td>bench</td><td>fx2 and a worked example</td><td>9 of 31</td><td>plain 8 to 12 of 31</td><td>-</td><td>no gain</td></tr>
+<tr><td>fx5</td><td>31B</td><td>board</td><td>Three unused graph tools removed</td><td>0.13, 0.13</td><td>plain-fit</td><td>-</td><td>worse</td></tr>
+<tr><td>fx6</td><td>31B</td><td>bench</td><td>fx5 and a worked example in the native call format</td><td>9, 11, 13 of 31</td><td>plain 8 to 12 of 31</td><td>-</td><td>no gain</td></tr>
+<tr><td>fx7</td><td>31B</td><td>bench</td><td>The worked example alone</td><td>10 of 31</td><td>plain 8 to 12 of 31</td><td>-</td><td>no gain</td></tr>
+<tr><td>fx8</td><td>31B</td><td>kaggle</td><td>28 to 32 calls</td><td>4 of 15</td><td>6 of 15</td><td>-</td><td>worse</td></tr>
+<tr><td>fx9</td><td>31B</td><td>kaggle</td><td>No edit tool: edit by scripts or whole files</td><td>8 of 30</td><td>13 of 30</td><td>-</td><td>worse</td></tr>
+<tr><td>fx10</td><td>31B</td><td>kaggle</td><td>Failing check before the edit, boundary case after</td><td>9 of 30</td><td>12 of 30</td><td>-</td><td>worse</td></tr>
+<tr><td>fx11</td><td>31B</td><td>board</td><td>Thinking budget 4,096 to 1,024</td><td>no score</td><td>plain-fit</td><td>-</td><td>not measured</td></tr>
+<tr><td>iso1</td><td>31B</td><td>board</td><td>A read-only explorer sub-agent with its own context</td><td>no score</td><td>plain-fit</td><td>-</td><td>not measured</td></tr>
+<tr><td>design-probe</td><td>31B</td><td>kaggle</td><td>Judge, hands and three parallel thinkers</td><td>three thinkers 9 of 39 (ratio 1.23)</td><td>one thinker 7.33 of 39</td><td>ratio &gt;= 1.5</td><td>failed its bar</td></tr>
+<tr><td>budget-probe</td><td>31B</td><td>kaggle</td><td>Thinking budgets 1,024 and 2,048 against 4,096</td><td>9.0 and 9.0</td><td>11.5 solved a sample at 4,096</td><td>+4</td><td>failed its bar</td></tr>
+<tr><td>pin</td><td>31B</td><td>kaggle</td><td>The task text kept at the end of the system prompt</td><td>18 of 52</td><td>21 and 20 of 52</td><td>&gt;= 25</td><td>failed its bar</td></tr>
+<tr><td>retry-hot</td><td>31B</td><td>lab</td><td>A retry at temperature 1.0 on failed tasks</td><td>7 of 65</td><td>a plain retry solved 5 of 65</td><td>&gt;= 10 and twice the plain retry</td><td>failed its bar</td></tr>
+<tr><td>multi-attempt-31</td><td>31B</td><td>offline</td><td>Two attempts and a selector</td><td>best real selector 43.2 to 43.4%</td><td>single attempt 41.9% of 1,586 tasks</td><td>-</td><td>no gain shown</td></tr>
+<tr><td>edit-count</td><td>31B</td><td>offline</td><td>A better edit tool</td><td>22% of edit_file calls lose a parameter; failed runs that end on an unrecovered broken edit are 4.3% of all runs</td><td>3,731 recorded runs</td><td>&gt;= 10% of failed runs and 1.5 times the solved rate</td><td>passed its bar, not built</td></tr>
+<tr><td>anatomy-31</td><td>31B</td><td>offline</td><td>Where failed runs fail</td><td>72.8% edited the reference file, 18.0% a wrong file, 9.2% no source file</td><td>2,217 failed runs</td><td>-</td><td>finding</td></tr>
+<tr><td>g0-qv8</td><td>31B</td><td>old lab</td><td>LoRA on 200 converted expert runs</td><td>3 of 16</td><td>8 of 16</td><td>-</td><td>worse</td></tr>
+<tr><td>g1-b18</td><td>31B</td><td>old lab</td><td>LoRA on 120 runs within 18 calls</td><td>5 of 20</td><td>8 of 20</td><td>-</td><td>worse</td></tr>
+<tr><td>teacher-screen</td><td>-</td><td>lab</td><td>Which teacher for Gemma&#x27;s failures</td><td>V4.1 Flash 4; MiMo Pro 3; V4 Pro 3; others 0 to 4</td><td>12 tasks each</td><td>-</td><td>finding</td></tr>
+<tr><td>mix-v1</td><td>31B</td><td>kaggle</td><td>LoRA on 288 audited teacher runs</td><td>38 repeated messages</td><td>plain: 1 repeated message in 10 tasks</td><td>no loops</td><td>failed its bar</td></tr>
+<tr><td>mix-v1-screen</td><td>31B</td><td>lab</td><td>The same adapter after one epoch, held-out tasks</td><td>12 of 52</td><td>15 of 52</td><td>a rule fixed before the run</td><td>failed its bar</td></tr>
+<tr><td>mix-v1b</td><td>31B</td><td>lab</td><td>The data filtered harder against loops</td><td>1 of 52</td><td>15 of 52</td><td>a rule fixed before the run</td><td>worse</td></tr>
+<tr><td>think-note</td><td>-</td><td>lab</td><td>A teacher-only note to think before each call</td><td>7% against 32% of runs with 3+ thought-less calls in a row</td><td>without the note</td><td>under 15% thought-less calls</td><td>failed its bar</td></tr>
+<tr><td>p31a</td><td>31B</td><td>lab</td><td>LoRA on 81 of its own solved runs</td><td>46 and 43 of 105</td><td>38 and 46 of 105</td><td>mean at least plain + 2, damage limits</td><td>passed its bar, within the noise</td></tr>
+<tr><td>e31a</td><td>31B</td><td>lab</td><td>LoRA on 453 of its own solved runs, 7 minutes</td><td>43 and 43 of 105</td><td>42 and 43 of 105</td><td>damage limits</td><td>failed its bar</td></tr>
+<tr><td>e31a8</td><td>31B</td><td>lab</td><td>The same at 8 minutes</td><td>41 and 42 of 105</td><td>42 and 43 of 105</td><td>plain + 4</td><td>no difference shown</td></tr>
+<tr><td>d31a</td><td>31B</td><td>kaggle</td><td>118 pairs of own solved and failed runs (20 of them held out for the check), beta 0.1, NLL 1.0</td><td>21 of 52</td><td>21 of 52</td><td>plain + 4</td><td>failed its bar</td></tr>
+<tr><td>d31a-v2</td><td>31B</td><td>train</td><td>122 pairs, beta 3, NLL 0.1</td><td>10 of 20</td><td>chance 10 of 20 pairs</td><td>a check rule fixed before the run</td><td>failed its bar</td></tr>
+<tr><td>kto1a</td><td>31B</td><td>train</td><td>Unpaired preference training on 866 runs</td><td>fell three steps in a row (step 8 of 54)</td><td>reward of wanted runs must not fall</td><td>stop rule</td><td>failed its bar</td></tr>
+<tr><td>kto1n</td><td>31B</td><td>train</td><td>The same with an imitation term</td><td>10 of 20 at step 16</td><td>chance 10 of 20 pairs</td><td>&gt;= 13 of 20</td><td>failed its bar</td></tr>
+<tr><td>kto1x</td><td>31B</td><td>train</td><td>Only the edits trained and scored</td><td>8 of 20 at step 16</td><td>chance 10 of 20 pairs</td><td>&gt;= 13 of 20</td><td>failed its bar</td></tr>
+<tr><td>e4b-plain</td><td>E4B</td><td>board</td><td>The same agent with Gemma 4 E4B</td><td>0.05</td><td>31B 0.15 to 0.22</td><td>-</td><td>baseline</td></tr>
+<tr><td>e4b-a1</td><td>E4B</td><td>lab</td><td>LoRA on the 31B&#x27;s solved runs</td><td>2 of 35, then stopped</td><td>2 of the same 35</td><td>stop rule</td><td>failed its bar</td></tr>
+<tr><td>e4b-c1</td><td>E4B</td><td>lab</td><td>LoRA on 71 of its own solved runs, 1 epoch</td><td>16 of 105</td><td>18 of 105</td><td>plain + 4</td><td>failed its bar</td></tr>
+<tr><td>e4b-c2</td><td>E4B</td><td>lab</td><td>The same, 3 epochs</td><td>17 of 105</td><td>17 and 18 of 105</td><td>plain + 4</td><td>failed its bar</td></tr>
+<tr><td>e4b-v3</td><td>E4B</td><td>lab</td><td>A solver and a checker</td><td>18 of 105</td><td>17 of 105</td><td>plain + 4</td><td>failed its bar</td></tr>
+<tr><td>e4b-v4</td><td>E4B</td><td>lab</td><td>Reproduce first</td><td>13 of 105</td><td>17 of 105</td><td>plain + 4</td><td>worse</td></tr>
+<tr><td>e4b-v1</td><td>E4B</td><td>lab</td><td>No rush wording, edit discipline, check after the edit</td><td>13 of 105</td><td>17 of 105</td><td>plain + 4</td><td>worse</td></tr>
+<tr><td>e4b-v2</td><td>E4B</td><td>lab</td><td>The same at temperature 0</td><td>19 of 105</td><td>17 of 105</td><td>plain + 4</td><td>failed its bar</td></tr>
+<tr><td>e4b-t0</td><td>E4B</td><td>lab</td><td>Plain prompt at temperature 0</td><td>14 of 105</td><td>17 of 105</td><td>plain + 4</td><td>worse</td></tr>
+<tr><td>e4b-copyfix</td><td>E4B</td><td>lab</td><td>A repair of the checkpoint&#x27;s copying bug, two ranks</td><td>rank 128: 16 and 14; rank 512: 15 and 18</td><td>16 and 16 of 105</td><td>38 of 210 and above plain in both runs</td><td>no difference shown</td></tr>
+<tr><td>e4b-multi</td><td>E4B</td><td>lab</td><td>A coordinator with up to 4 attempts and an overlap pick</td><td>13 and 14 of 105</td><td>12 and 15 of 105</td><td>-</td><td>no difference shown</td></tr>
+<tr><td>e4b-toolbox</td><td>E4B</td><td>kaggle</td><td>A toolbox agent built for E4B</td><td>57 of 396</td><td>65 of 396 (plain)</td><td>+9</td><td>failed its bar</td></tr>
+<tr><td>e4b-sft1</td><td>E4B</td><td>lab</td><td>LoRA on 520 of its own solved runs, on policy</td><td>184 of 564</td><td>190 of 564</td><td>+18</td><td>failed its bar</td></tr>
+<tr><td>e4b-dpo1</td><td>E4B</td><td>train</td><td>188 length-matched pairs of its own runs</td><td>10 of 20</td><td>chance 10 of 20 pairs</td><td>-</td><td>failed its check</td></tr>
+<tr><td>lab-packages</td><td>31B</td><td>lab</td><td>Our lab lacked packages that Kaggle has</td><td>9 were our lab&#x27;s fault</td><td>37 failures of plain on 52 tasks</td><td>-</td><td>finding</td></tr>
+<tr><td>task-sources</td><td>-</td><td>lab</td><td>How many public tasks are valid in Kaggle&#x27;s image</td><td>19 valid, 0 flaky</td><td>100 candidates</td><td>&gt;= 30%</td><td>failed its bar</td></tr>
+<tr><td>issue-text-tasks</td><td>-</td><td>lab</td><td>Can issue texts make unclear tasks clear</td><td>15 clear enough (79%)</td><td>19 descriptions read</td><td>&gt;= 80%</td><td>failed its bar</td></tr>
+</tbody></table></body></html>
