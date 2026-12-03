@@ -35,6 +35,22 @@ python paper/build_paper.py data          # needs a Chromium-based browser for t
 
 Board scores and results measured in Kaggle's harness are not in the rows; they come from `experiments/experiments.jsonl` in the dataset and from Table 3 of the paper.
 
+## Why I made this
+
+This was my first Kaggle competition. I entered to win money and to find out what it is like to build coding agents under real time pressure. I didn't win.
+I enjoyed it anyway, and I learned a lot.
+
+What I do have is a long list of things that did not work. Each failure here closes off one path: 18 adapters (mostly SFT, DPO and KTO), prompt changes and
+agent changes, every one measured and none shown better than the plain agent. If you are working on coding agents, these are paths you don't have to pay for again.
+I hope it saves someone a month of compute. I want to keep working on coding agents and making them better, and this is the ground I'm starting from.
+
+## The competition, honestly
+
+- The unchanged public notebook ("fit", by Wilmer E. Henao), submitted four times as the same files, scored 0.22, 0.17, 0.15 and 0.17 on the public board and 0.13, 0.10, 0.13 and 0.17 on the private board.
+- I picked my two final entries by their public scores (0.22 and 0.17). On the private board they scored 0.13 and 0.10. Two entries I didn't pick scored 0.18. My final private rank was 3,026.
+- Across the 12 entries built on that notebook, public and private scores were uncorrelated (r = 0.00). With about 58 tasks per board, identical files moved by about four tasks, as much as any change I made to the notebook.
+- E4B on-policy training: 184 solved against plain's 190, of 564 runs each (141 tasks, four times). The bar was +18, so it failed.
+
 ## Licence
 
 Apache-2.0 (see `LICENSE` and `NOTICE`). The `tools/` trainers were copied from the working code, not run from this folder.
